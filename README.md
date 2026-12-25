@@ -1,5 +1,6 @@
-
 # 🧪 Synthesizability Prediction of Crystalline Structures with Structure-Aware Feature Learning and Uncertainty Quantification
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25627097.svg)](https://doi.org/10.5281/zenodo.25627097)
 
 ## 👤 Authors
 - **Danial Ebrahimzadeh** — School of Electrical & Computer Engineering, University of Oklahoma (OU), Norman, OK, USA — *danial.ebrahimzadeh@ou.edu*  
@@ -111,7 +112,9 @@ git clone https://huggingface.co/datasets/danial199472/FTCP_Synth
 
 ## 📖 Citation
 
-If you use this code or data, please cite the associated publication and this software archive (Zenodo DOI given at the top of this page once available).
+If you use this code or data, please cite the associated publication and the software archive:
+
+> D. Ebrahimzadeh, S. Sharif and Y. M. Banad, *SyntheFormer* (v1.0.0), Zenodo, https://doi.org/10.5281/zenodo.25627097
 
 ---
 
