@@ -9,7 +9,7 @@
 ---
 
 ## 🧾 Abstract
-*Predicting which hypothetical inorganic crystals can be experimentally realized remains a central challenge in accelerating materials discovery. SyntheFormer is a positive-unlabeled framework that learns synthesizability directly from crystal structure, combining Fourier-transformed crystal properties (FTCP) representation with structure-aware feature extraction, Random-Forest feature selection, and a compact deep MLP classifier. The model is trained on historical data from 2011 through 2018 and evaluated prospectively on future years from 2019 to 2025, where the positive class constitutes only 1.02 per cent of samples. Under this temporally separated evaluation, SyntheFormer achieves a test AUC of 0.735, AUPRC of 0.099 and, 97.6 percent recall at 94.2 percent coverage with dual-threshold calibration. Direct prospective validation supports this result as two materials that were unlabeled at the time of data curation, Y$_6$Fe(SiS$_7$)$_2$ and BaYb$_2$F$_8$, were assigned high SyntheFormer scores (0.961 and 0.753, respectively) and were subsequently reported experimentally. Crucially, the model recovers experimentally confirmed metastable compounds that lie far from the convex hull and simultaneously assigns low scores to many thermodynamically stable yet unsynthesized candidates, demonstrating that stability alone is insufficient to predict experimental attainability.*
+*Predicting which hypothetical inorganic crystals can be experimentally realized remains a central challenge in accelerating materials discovery. SyntheFormer is a positive-unlabeled framework that learns synthesizability directly from crystal structure, combining Fourier-transformed crystal properties (FTCP) representation with structure-aware feature extraction, Random Forest feature selection, and a compact deep multilayer perceptron (MLP) classifier. The model is trained on materials from the Materials Project dated 2011 through 2018 and evaluated on materials dated 2019 to 2025, where the positive class constitutes only 1.02 percent of samples. Under this temporally separated evaluation, SyntheFormer achieves a test area under the receiver operating characteristic curve (AUC) of 0.735, an area under the precision-recall curve (AUPRC) of 0.0684 and 97.6 percent recall at 94.4 percent coverage with dual-threshold calibration. Direct prospective validation supports this result as two materials that were unlabeled at the time of data curation, Y<sub>6</sub>FeSi<sub>2</sub>S<sub>14</sub> and BaYb<sub>2</sub>F<sub>8</sub>, were assigned high SyntheFormer scores (0.961 and 0.753, respectively) and were subsequently reported experimentally. Crucially, the model recovers experimentally confirmed metastable compounds that lie far from the convex hull and simultaneously assigns low scores to many thermodynamically stable yet unsynthesized candidates, demonstrating that stability alone is insufficient to predict experimental attainability.*
 
 ---
 
@@ -17,8 +17,8 @@
 SyntheFormer unifies **composition**, **real-space**, and **reciprocal-space** signals via FTCP and specialized learning heads, then aggregates them for PU-aware prediction and uncertainty-aware decision rules.
 
 ---
-> Download the FTCP dataset and place it in `Data_splitting/data/`:
-> **[ftcp_data.h5 (Hugging Face)](https://huggingface.co/datasets/danial199472/FTCP_Synth/resolve/main/ftcp_data.h5)**
+> The FTCP data used in this work (the original file and the chronological training, validation and test splits with their labels) are available at
+> **[huggingface.co/datasets/danial199472/FTCP_Synth](https://huggingface.co/datasets/danial199472/FTCP_Synth)**. See [Data Download](#-data-download-ftcp-representation) below.
 ---
 
 ## 🗂️ Repository Structure
@@ -59,43 +59,43 @@ pip install -r requirements.txt
 
 ## 📥 Data Download (FTCP Representation)
 
-Please download the FTCP-formatted dataset from a Hugging Face repository and place it under `Data_splitting/data/` **before** running any scripts.
+All data are in the Hugging Face dataset **[danial199472/FTCP_Synth](https://huggingface.co/datasets/danial199472/FTCP_Synth)**:
 
-**Sample Hugging Face link (replace with your actual dataset URL):**
-🔗 `https://huggingface.co/datasets/your-org/syntheformer-ftcp`
+| File | Content |
+|---|---|
+| `ftcp_data.h5` | Original (unsplit) FTCP representations of the Materials Project structures |
+| `splits/X_train_final.npy` | Training set, 2011 to July 2018: 84,084 materials, shape (84084, 400, 63) |
+| `splits/X_validation_final.npy` | Validation set, August to December 2018: 32,605 materials, shape (32605, 400, 63) |
+| `splits/X_test_final.npy` | Test set, 2019 to 2025: 12,784 materials, shape (12784, 400, 63) |
+| `splits/y_train_final.npy` | Training labels: 41,849 positive, 42,235 unlabeled |
+| `splits/y_validation_final.npy` | Validation labels: 2,562 positive, 30,043 unlabeled |
+| `splits/y_test_final.npy` | Test labels: 130 positive, 12,654 unlabeled |
+
+Labels: `+1` = synthesized (matched to an ICSD entry), `-1` = unlabeled. The Materials Project identifiers and dates used for the split are in `Data_splitting/data/mp_structures_with_dates.xlsx`.
+
+To run the full pipeline from the original data, place `ftcp_data.h5` in `Data_splitting/data/` and run `Data_splitting/Step1_Data_Preprocessing_And_Splitting.py`. To start from the published splits, download the `splits/` folder instead.
 
 ### Option A — Using `huggingface_hub` (Python)
 
 ```bash
 pip install huggingface_hub
 python - <<'PY'
-from huggingface_hub import snapshot_download
-snapshot_download(
-    repo_id="your-org/syntheformer-ftcp",   # ← replace with real repo
-    repo_type="dataset",
-    local_dir="Data_splitting/data",
-    local_dir_use_symlinks=False
-)
-print("Downloaded FTCP dataset to Data_splitting/data")
+from huggingface_hub import hf_hub_download, snapshot_download
+# original FTCP file
+hf_hub_download(repo_id="danial199472/FTCP_Synth", repo_type="dataset",
+                filename="ftcp_data.h5", local_dir="Data_splitting/data")
+# chronological splits and labels (about 25 GB)
+snapshot_download(repo_id="danial199472/FTCP_Synth", repo_type="dataset",
+                  allow_patterns=["splits/*"], local_dir="data")
 PY
 ```
 
 ### Option B — Using `git lfs`
 
 ```bash
-# If needed:
-# sudo apt-get install git-lfs && git lfs install
-
-mkdir -p Data_splitting/data
-cd Data_splitting/data
 git lfs install
-git clone https://huggingface.co/datasets/your-org/syntheformer-ftcp ftcp_data
-# Move/merge contents if needed:
-# mv ftcp_data/* . && rm -rf ftcp_data
-cd ../../
+git clone https://huggingface.co/datasets/danial199472/FTCP_Synth
 ```
-
-> After download, ensure the .h5 file reside directly in `Data_splitting/data/`.
 
 ---
 
@@ -108,6 +108,12 @@ cd ../../
 
 ---
 
+
+## 📖 Citation
+
+If you use this code or data, please cite the associated publication and this software archive (Zenodo DOI given at the top of this page once available).
+
+---
 
 ## 🤝 License
 

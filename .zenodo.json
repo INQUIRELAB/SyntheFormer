@@ -1,0 +1,36 @@
+{
+  "title": "SyntheFormer: Synthesizability Prediction of Crystalline Structures with Structure-Aware Feature Learning and Uncertainty Quantification",
+  "upload_type": "software",
+  "description": "<p>Code for SyntheFormer, a positive-unlabeled framework that predicts the synthesizability of inorganic crystals from their structure. It combines the Fourier-transformed crystal properties (FTCP) representation with six structure-aware feature-extraction pathways, Random Forest feature selection and a compact multilayer perceptron classifier with dual- and triple-threshold calibration. The repository contains the scripts for dataset construction (Materials Project and ICSD cross-referencing and chronological splitting), feature extraction, model training and threshold optimization.</p><p>The FTCP data and the chronological training, validation and test splits are available at https://huggingface.co/datasets/danial199472/FTCP_Synth.</p><p>License: INQUIRE Lab Academic Research License (Version 1.0), noncommercial academic research use only; see the LICENSE file. This project is the subject of a U.S. patent filing; no patent license is granted.</p>",
+  "creators": [
+    {
+      "name": "Ebrahimzadeh, Danial",
+      "affiliation": "School of Electrical and Computer Engineering, University of Oklahoma"
+    },
+    {
+      "name": "Sharif, Sarah",
+      "affiliation": "School of Electrical and Computer Engineering, University of Oklahoma"
+    },
+    {
+      "name": "Banad, Yaser Mike",
+      "affiliation": "School of Electrical and Computer Engineering, University of Oklahoma"
+    }
+  ],
+  "access_right": "open",
+  "license": "other-nc",
+  "keywords": [
+    "synthesizability prediction",
+    "positive-unlabeled learning",
+    "inorganic crystals",
+    "FTCP",
+    "materials discovery",
+    "machine learning"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://huggingface.co/datasets/danial199472/FTCP_Synth",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ]
+}
